@@ -25,11 +25,9 @@ body.light-mode {
   --text-color: #333;
 }
 
-/* Theme Toggle Button */
-.theme-toggle {
-  position: relative;
+/* Shared Icon Button Base (theme toggle & hamburger) */
+.icon-btn {
   cursor: pointer;
-  font-size: 2rem;
   color: var(--text-color);
   padding: 0.8rem;
   border-radius: 50%;
@@ -43,11 +41,20 @@ body.light-mode {
   height: 4rem;
 }
 
-.theme-toggle:hover {
+.icon-btn:hover {
   color: var(--main-color);
   background: rgba(14, 239, 255, 0.15);
-  transform: rotate(-45deg);
   box-shadow: 0 0 1.5rem rgba(14, 239, 255, 0.3);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  position: relative;
+  font-size: 2rem;
+}
+
+.theme-toggle:hover {
+  transform: rotate(-45deg);
 }
 
 /* Loading Screen */
@@ -226,25 +233,11 @@ section {
 
 #icon-bar {
   font-size: 2.5rem;
-  color: var(--text-color);
   display: none;
-  cursor: pointer;
-  padding: 0.8rem;
-  transition: all 0.3s ease;
-  border-radius: 50%;
-  width: 4rem;
-  height: 4rem;
-  align-items: center;
-  justify-content: center;
-  background: rgba(14, 239, 255, 0.05);
-  border: 0.1rem solid rgba(14, 239, 255, 0.1);
 }
 
 #icon-bar:hover {
-  color: var(--main-color);
-  background: rgba(14, 239, 255, 0.15);
   transform: scale(1.1);
-  box-shadow: 0 0 1.5rem rgba(14, 239, 255, 0.3);
 }
 
 /* Header Design */
@@ -470,7 +463,8 @@ span {
   background-color: var(--bg-color);
 }
 
-.skills h2 {
+.skills h2,
+.services h2 {
   margin-bottom: 5rem;
 }
 
@@ -542,9 +536,6 @@ span {
 /* Services Design */
 .services {
   background-color: var(--second-bg-color);
-}
-.services h2 {
-  margin-bottom: 5rem;
 }
 .services-container {
   display: flex;
@@ -730,9 +721,7 @@ span {
   section {
     padding: 10rem 3% 2rem;
   }
-  .services {
-    padding-bottom: 7rem;
-  }
+  .services,
   .portfolio {
     padding-bottom: 7rem;
   }
@@ -824,10 +813,7 @@ span {
   .about .about-img img {
     width: 70vw;
   }
-  .services h2 {
-    margin-top: 3rem;
-  }
-
+  .services h2,
   .portfolio h2 {
     margin-top: 3rem;
   }
