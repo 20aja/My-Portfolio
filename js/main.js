@@ -1,6 +1,8 @@
 // Loading Screen
 window.addEventListener('load', () => {
   const loadingScreen = document.querySelector('.loading-screen');
+  if (!loadingScreen) return;
+
   loadingScreen.classList.add('hidden');
 
   // Remove loading screen from DOM after animation completes
@@ -15,26 +17,32 @@ const themeIcon = document.getElementById('theme-icon');
 const body = document.body;
 
 // Check for saved theme preference
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'light') {
-  body.classList.add('light-mode');
-  themeIcon.classList.remove('fa-moon');
-  themeIcon.classList.add('fa-sun');
-}
-
-themeToggle.addEventListener('click', () => {
-  body.classList.toggle('light-mode');
-
-  if (body.classList.contains('light-mode')) {
+try {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light' && themeIcon) {
+    body.classList.add('light-mode');
     themeIcon.classList.remove('fa-moon');
     themeIcon.classList.add('fa-sun');
-    localStorage.setItem('theme', 'light');
-  } else {
-    themeIcon.classList.remove('fa-sun');
-    themeIcon.classList.add('fa-moon');
-    localStorage.setItem('theme', 'dark');
   }
-});
+} catch (e) {
+  // localStorage may be unavailable in private browsing mode
+}
+
+if (themeToggle && themeIcon) {
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('light-mode');
+
+    if (body.classList.contains('light-mode')) {
+      themeIcon.classList.remove('fa-moon');
+      themeIcon.classList.add('fa-sun');
+      try { localStorage.setItem('theme', 'light'); } catch (e) { /* storage unavailable */ }
+    } else {
+      themeIcon.classList.remove('fa-sun');
+      themeIcon.classList.add('fa-moon');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) { /* storage unavailable */ }
+    }
+  });
+}
 
 // Scroll Section Active Link ⬆⬇
 let sections = document.querySelectorAll("section");
@@ -50,8 +58,13 @@ window.onscroll = () => {
     if (top >= offset && top < offset + height) {
       navLinks.forEach((links) => {
         links.classList.remove("active");
-        document.querySelector(`header nav a[href*='${id}']`).classList.add("active");
       });
+      if (id) {
+        const activeLink = document.querySelector(`header nav a[href*='${id}']`);
+        if (activeLink) {
+          activeLink.classList.add("active");
+        }
+      }
     }
   });
 
@@ -67,6 +80,8 @@ let charIndex = 0;
 let isDeleting = false;
 
 function type() {
+  if (!typingText) return;
+
   const currentWord = words[wordIndex];
 
   if (isDeleting) {
@@ -171,13 +186,15 @@ document.addEventListener('DOMContentLoaded', animateStats);
 // On Click Menu Icon
 let menuIcon = document.getElementById("icon-bar");
 let navbar = document.querySelector(".navbar");
-menuIcon.onclick = () => {
-  menuIcon.classList.toggle("fa-xmark");
-  navbar.classList.toggle("show");
-};
-navLinks.forEach((sec) => {
-  sec.onclick = () => {
-    navbar.classList.remove("show");
-    menuIcon.classList.remove("fa-xmark");
+if (menuIcon && navbar) {
+  menuIcon.onclick = () => {
+    menuIcon.classList.toggle("fa-xmark");
+    navbar.classList.toggle("show");
   };
-});
+  navLinks.forEach((sec) => {
+    sec.onclick = () => {
+      navbar.classList.remove("show");
+      menuIcon.classList.remove("fa-xmark");
+    };
+  });
+}
