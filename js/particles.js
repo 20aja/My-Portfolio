@@ -46,6 +46,11 @@ function initParticles() {
   document.body.insertBefore(canvas, document.body.firstChild);
 
   const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    console.warn('Canvas 2D context not supported; particles disabled.');
+    canvas.remove();
+    return;
+  }
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
