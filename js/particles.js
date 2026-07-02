@@ -97,3 +97,8 @@ function initParticles() {
 
 // Initialize particles on page load
 document.addEventListener('DOMContentLoaded', initParticles);
+
+// Export for testing (Node.js/Jest)
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { Particle, initParticles };
+}

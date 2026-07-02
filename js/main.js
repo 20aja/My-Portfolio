@@ -1,46 +1,54 @@
 // Loading Screen
-window.addEventListener('load', () => {
-  const loadingScreen = document.querySelector('.loading-screen');
-  loadingScreen.classList.add('hidden');
+function initLoadingScreen() {
+  window.addEventListener('load', () => {
+    const loadingScreen = document.querySelector('.loading-screen');
+    loadingScreen.classList.add('hidden');
 
-  // Remove loading screen from DOM after animation completes
-  setTimeout(() => {
-    loadingScreen.style.display = 'none';
-  }, 500);
-});
-
-// Dark/Light Mode Toggle
-const themeToggle = document.querySelector('.theme-toggle');
-const themeIcon = document.getElementById('theme-icon');
-const body = document.body;
-
-// Check for saved theme preference
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'light') {
-  body.classList.add('light-mode');
-  themeIcon.classList.remove('fa-moon');
-  themeIcon.classList.add('fa-sun');
+    // Remove loading screen from DOM after animation completes
+    setTimeout(() => {
+      loadingScreen.style.display = 'none';
+    }, 500);
+  });
 }
 
-themeToggle.addEventListener('click', () => {
-  body.classList.toggle('light-mode');
+// Dark/Light Mode Toggle
+function applyStoredTheme(bodyEl, iconEl) {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') {
+    bodyEl.classList.add('light-mode');
+    iconEl.classList.remove('fa-moon');
+    iconEl.classList.add('fa-sun');
+  }
+}
 
-  if (body.classList.contains('light-mode')) {
-    themeIcon.classList.remove('fa-moon');
-    themeIcon.classList.add('fa-sun');
+function toggleTheme(bodyEl, iconEl) {
+  bodyEl.classList.toggle('light-mode');
+
+  if (bodyEl.classList.contains('light-mode')) {
+    iconEl.classList.remove('fa-moon');
+    iconEl.classList.add('fa-sun');
     localStorage.setItem('theme', 'light');
   } else {
-    themeIcon.classList.remove('fa-sun');
-    themeIcon.classList.add('fa-moon');
+    iconEl.classList.remove('fa-sun');
+    iconEl.classList.add('fa-moon');
     localStorage.setItem('theme', 'dark');
   }
-});
+}
+
+function initThemeToggle() {
+  const themeToggle = document.querySelector('.theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  const body = document.body;
+
+  applyStoredTheme(body, themeIcon);
+
+  themeToggle.addEventListener('click', () => {
+    toggleTheme(body, themeIcon);
+  });
+}
 
 // Scroll Section Active Link ⬆⬇
-let sections = document.querySelectorAll("section");
-let navLinks = document.querySelectorAll("header nav a");
-
-window.onscroll = () => {
+function updateActiveLink(sections, navLinks) {
   sections.forEach((sec) => {
     let top = window.scrollY;
     let offset = sec.offsetTop - 150;
@@ -54,42 +62,48 @@ window.onscroll = () => {
       });
     }
   });
-
-  // Scroll Reveal Animation
-  reveal();
-};
-
-// Typing Animation
-const typingText = document.querySelector('.typing-text');
-const words = ['Frontend Developer', 'Web Designer', 'UI/UX Designer', 'Creative Coder'];
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function type() {
-  const currentWord = words[wordIndex];
-
-  if (isDeleting) {
-    typingText.textContent = currentWord.substring(0, charIndex - 1);
-    charIndex--;
-  } else {
-    typingText.textContent = currentWord.substring(0, charIndex + 1);
-    charIndex++;
-  }
-
-  if (!isDeleting && charIndex === currentWord.length) {
-    setTimeout(() => isDeleting = true, 2000);
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    wordIndex = (wordIndex + 1) % words.length;
-  }
-
-  const typingSpeed = isDeleting ? 100 : 200;
-  setTimeout(type, typingSpeed);
 }
 
-// Start typing animation
-document.addEventListener('DOMContentLoaded', type);
+function initScrollSpy() {
+  let sections = document.querySelectorAll("section");
+  let navLinks = document.querySelectorAll("header nav a");
+
+  window.onscroll = () => {
+    updateActiveLink(sections, navLinks);
+    reveal();
+  };
+}
+
+// Typing Animation
+const words = ['Frontend Developer', 'Web Designer', 'UI/UX Designer', 'Creative Coder'];
+
+function typeStep(state, element) {
+  const currentWord = words[state.wordIndex];
+
+  if (state.isDeleting) {
+    element.textContent = currentWord.substring(0, state.charIndex - 1);
+    state.charIndex--;
+  } else {
+    element.textContent = currentWord.substring(0, state.charIndex + 1);
+    state.charIndex++;
+  }
+
+  if (!state.isDeleting && state.charIndex === currentWord.length) {
+    setTimeout(() => { state.isDeleting = true; }, 2000);
+  } else if (state.isDeleting && state.charIndex === 0) {
+    state.isDeleting = false;
+    state.wordIndex = (state.wordIndex + 1) % words.length;
+  }
+
+  const typingSpeed = state.isDeleting ? 100 : 200;
+  setTimeout(() => typeStep(state, element), typingSpeed);
+}
+
+function initTypingAnimation() {
+  const typingText = document.querySelector('.typing-text');
+  const state = { wordIndex: 0, charIndex: 0, isDeleting: false };
+  document.addEventListener('DOMContentLoaded', () => typeStep(state, typingText));
+}
 
 // Scroll Reveal Animation
 function reveal() {
@@ -169,15 +183,41 @@ window.addEventListener('scroll', animateStats);
 document.addEventListener('DOMContentLoaded', animateStats);
 
 // On Click Menu Icon
-let menuIcon = document.getElementById("icon-bar");
-let navbar = document.querySelector(".navbar");
-menuIcon.onclick = () => {
-  menuIcon.classList.toggle("fa-xmark");
-  navbar.classList.toggle("show");
-};
-navLinks.forEach((sec) => {
-  sec.onclick = () => {
-    navbar.classList.remove("show");
-    menuIcon.classList.remove("fa-xmark");
+function initMenu() {
+  let menuIcon = document.getElementById("icon-bar");
+  let navbar = document.querySelector(".navbar");
+  let navLinks = document.querySelectorAll("header nav a");
+  menuIcon.onclick = () => {
+    menuIcon.classList.toggle("fa-xmark");
+    navbar.classList.toggle("show");
   };
-});
+  navLinks.forEach((sec) => {
+    sec.onclick = () => {
+      navbar.classList.remove("show");
+      menuIcon.classList.remove("fa-xmark");
+    };
+  });
+}
+
+// Initialize all features (skip when loaded via require in Node/Jest)
+if (typeof module === 'undefined' || !module.exports) {
+  initLoadingScreen();
+  initThemeToggle();
+  initScrollSpy();
+  initTypingAnimation();
+  initMenu();
+}
+
+// Export for testing (Node.js/Jest)
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    applyStoredTheme,
+    toggleTheme,
+    updateActiveLink,
+    words,
+    typeStep,
+    reveal,
+    animateProgressBars,
+    animateStats,
+  };
+}
