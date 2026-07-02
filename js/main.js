@@ -96,11 +96,7 @@ function reveal() {
   const reveals = document.querySelectorAll('.reveal');
 
   reveals.forEach((element) => {
-    const windowHeight = window.innerHeight;
-    const elementTop = element.getBoundingClientRect().top;
-    const elementVisible = 150;
-
-    if (elementTop < windowHeight - elementVisible) {
+    if (isInViewport(element, 150)) {
       element.classList.add('active');
     }
   });
@@ -114,20 +110,14 @@ function animateProgressBars() {
   const progressBars = document.querySelectorAll('.progress');
 
   progressBars.forEach((bar) => {
-    const windowHeight = window.innerHeight;
-    const barTop = bar.getBoundingClientRect().top;
-    const barVisible = 150;
-
-    if (barTop < windowHeight - barVisible) {
-      const progress = bar.getAttribute('data-progress');
-      bar.style.width = progress;
+    if (isInViewport(bar, 150)) {
+      bar.style.width = bar.getAttribute('data-progress');
     }
   });
 }
 
 // Initialize progress bars animation
-window.addEventListener('scroll', animateProgressBars);
-document.addEventListener('DOMContentLoaded', animateProgressBars);
+onScrollAndLoad(animateProgressBars);
 
 // Stats Counter Animation
 function animateStats() {
@@ -136,14 +126,11 @@ function animateStats() {
 
   if (!statsSection) return;
 
-  const sectionTop = statsSection.getBoundingClientRect().top;
-  const windowHeight = window.innerHeight;
-
-  if (sectionTop < windowHeight - 100) {
+  if (isInViewport(statsSection, 100)) {
     statNumbers.forEach((stat) => {
       const target = parseInt(stat.getAttribute('data-target'));
-      const duration = 2000; // 2 seconds
-      const increment = target / (duration / 16); // 60fps
+      const duration = 2000;
+      const increment = target / (duration / 16);
       let current = 0;
 
       const updateCounter = () => {
@@ -159,14 +146,12 @@ function animateStats() {
       updateCounter();
     });
 
-    // Remove event listener after animation starts
     window.removeEventListener('scroll', animateStats);
   }
 }
 
 // Initialize stats animation
-window.addEventListener('scroll', animateStats);
-document.addEventListener('DOMContentLoaded', animateStats);
+onScrollAndLoad(animateStats);
 
 // On Click Menu Icon
 let menuIcon = document.getElementById("icon-bar");
