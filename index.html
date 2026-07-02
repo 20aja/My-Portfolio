@@ -29,6 +29,10 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
 
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/all.min.css" />
     <script src="./js/main.js" defer></script>
@@ -71,10 +75,10 @@
         <h3>And I'm a <span class="typing-text"></span></h3>
         <p>Welcome to my digital world, where I create attractive and fast interfaces using the latest web technologies.</p>
         <div class="social-media">
-          <a href="https://www.facebook.com/share/14PbS1qGt4c/" data-tooltip="Facebook"><i class="fab fa-facebook"></i></a>
-          <a href="https://www.instagram.com/2a.j.a" data-tooltip="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://github.com/20aja" data-tooltip="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://t.me/abude_a" data-tooltip="Telegram"><i class="fab fa-telegram"></i></a>
+          <a href="https://www.facebook.com/share/14PbS1qGt4c/" data-tooltip="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.instagram.com/2a.j.a" data-tooltip="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="https://github.com/20aja" data-tooltip="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+          <a href="https://t.me/abude_a" data-tooltip="Telegram" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i></a>
         </div>
         <a href="./documents/Kader_CV.pdf" download class="btn">Download CV</a>
       </div>
@@ -184,7 +188,7 @@
           <div class="portfolio-layer">
             <h4>Prayer Times</h4>
             <p>Prayer Times Project: A smart design that accurately displays prayer times.</p>
-            <a href="https://20aja.github.io/Prayer-Times/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
+            <a href="https://20aja.github.io/Prayer-Times/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
           </div>
         </div>
         <div class="portfolio-box">
@@ -192,7 +196,7 @@
           <div class="portfolio-layer">
             <h4>Data Management</h4>
             <p>A data management system that allows data to be created, read, modified, deleted, and saved.</p>
-            <a href="https://20aja.github.io/CRUDS/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
+            <a href="https://20aja.github.io/CRUDS/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
           </div>
         </div>
         <div class="portfolio-box">
@@ -200,7 +204,7 @@
           <div class="portfolio-layer">
             <h4>El-kader Design</h4>
             <p>A modern design that is responsive across all devices, using only HTML and CSS.</p>
-            <a href="https://20aja.github.io/El-kader/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-fade""></i></a>
+            <a href="https://20aja.github.io/El-kader/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
           </div>
         </div>
         <div class="portfolio-box">
@@ -208,7 +212,7 @@
           <div class="portfolio-layer">
             <h4>Dark Coffee Design</h4>
             <p>A modern design that is responsive across all devices, using only HTML and CSS.</p>
-            <a href="https://20aja.github.io/Dark-Coffee-Design/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-fade""></i></a>
+            <a href="https://20aja.github.io/Dark-Coffee-Design/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
           </div>
         </div>
         <div class="portfolio-box">
@@ -216,7 +220,7 @@
           <div class="portfolio-layer">
             <h4>Weather App</h4>
             <p>A real-time weather application that provides accurate forecasts using modern APIs with beautiful animations.</p>
-            <a href="https://20aja.github.io/Weather-App/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
+            <a href="https://20aja.github.io/Weather-App/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
           </div>
         </div>
         <div class="portfolio-box">
@@ -224,7 +228,7 @@
           <div class="portfolio-layer">
             <h4>Task Manager</h4>
             <p>A productivity application for managing daily tasks with drag-and-drop functionality and local storage.</p>
-            <a href="https://20aja.github.io/Task-Manager/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
+            <a href="https://20aja.github.io/Task-Manager/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square fa-fade"></i></a>
           </div>
         </div>
       </div>
@@ -233,6 +237,7 @@
     <section class="contact reveal" id="contact">
       <h2 class="heading">contact <span>Me!</span></h2>
 
+      <!-- TODO: Replace 'your-form-id' with your actual Formspree form ID -->
       <form action="https://formspree.io/f/your-form-id" method="POST">
         <div class="input-box">
           <input type="text" name="name" placeholder="Full Name" required />
